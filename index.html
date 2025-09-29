@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podium des Maisons</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center; 
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .title-container {
+      background: #ffe6f0;
+      border: 3px solid #ffb3d9;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 40px;
+      max-width: 600px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    
+    .title-container h1 {
+      margin: 0;
+      color: #cc0066;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    
+    .podium-container {
+      background: white;
+      border: 3px solid #ddd;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 700px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .podium-title {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    
+    .podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .podium-place {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.5s ease;
+    }
+    
+    .podium-emoji {
+      font-size: 3em;
+      margin-bottom: 10px;
+      animation: bounce 0.6s ease-in-out;
+    }
+    
+    .podium-bar {
+      width: 100px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 15px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: relative;
+      transition: height 0.5s ease;
+    }
+    
+    .podium-rank {
+      font-size: 2em;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 5px;
+    }
+    
+    .podium-score {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .place-1 .podium-bar {
+      height: 180px;
+      background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+      border: 3px solid #ffa500;
+    }
+    
+    .place-2 .podium-bar {
+      height: 140px;
+      background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+      border: 3px solid #a0a0a0;
+    }
+    
+    .place-3 .podium-bar {
+      height: 110px;
+      background: linear-gradient(135deg, #cd7f32 0%, #e8a87c 100%);
+      border: 3px solid #a0522d;
+    }
+    
+    .place-4 .podium-bar {
+      height: 80px;
+      background: linear-gradient(135deg, #666 0%, #888 100%);
+      border: 3px solid #444;
+    }
+    
+    .place-1 { order: 2; }
+    .place-2 { order: 1; }
+    .place-3 { order: 3; }
+    .place-4 { order: 4; }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .refresh-info {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #666;
+    }
+    
+    .refresh-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    
+    #status {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      color: #666;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .title-container h1 {
+        font-size: 2em;
+      }
+      
+      .podium-container {
+        padding: 20px;
+      }
+      
+      .podium {
+        gap: 10px;
+      }
+      
+      .podium-bar {
+        width: 70px;
+      }
+      
+      .podium-emoji {
+        font-size: 2em;
+      }
+      
+      .place-1 .podium-bar { height: 150px; }
+      .place-2 .podium-bar { height: 120px; }
+      .place-3 .podium-bar { height: 95px; }
+      .place-4 .podium-bar { height: 70px; }
+      
+      .podium-rank {
+        font-size: 1.5em;
+      }
+      
+      .podium-score {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="title-container">
+    <h1>🏆 Sabliers des Maisons 🏆</h1>
+  </div>
+  
+  <div class="podium-container">
+    <div class="podium-title">🥇 Classement Général 🥇</div>
+    <div class="podium" id="podium"></div>
+    <div class="refresh-info">
+      <span class="refresh-indicator"></span>
+      Actualisation automatique toutes les 5 secondes
+    </div>
+    <div id="status"></div>
+  </div>
+
+<script>
+  const endpoint = "https://script.google.com/macros/s/AKfycbyxZqrjUEcbpxjceZV6O8An56uq19-Uh0UpGxVj520uuZsIo3kx1PqQMGHUa8jj04sE/exec";
+  const nomsMaisons = ["PIERROCNAU", "CROQPOINTU", "SALAMANDARD", "DJAUNES"];
+  const emojis = {
+    "PIERROCNAU": "🦊",
+    "CROQPOINTU": "🐺", 
+    "SALAMANDARD": "🦎",
+    "DJAUNES": "🦅"
+  };
+
+  function updatePodium(scores) {
+    const podiumContainer = document.getElementById("podium");
+    
+    // Créer un tableau avec les maisons et leurs scores
+    const ranking = nomsMaisons.map(maison => ({
+      name: maison,
+      emoji: emojis[maison],
+      score: scores[maison] ?? 0
+    })).sort((a, b) => b.score - a.score);
+    
+    // Créer le podium
+    podiumContainer.innerHTML = "";
+    
+    ranking.forEach((house, index) => {
+      const place = index + 1;
+      const placeDiv = document.createElement("div");
+      placeDiv.className = `podium-place place-${place}`;
+      
+      const medals = ["🥇", "🥈", "🥉", "4️⃣"];
+      
+      placeDiv.innerHTML = `
+        <div class="podium-emoji">${house.emoji}</div>
+        <div class="podium-bar">
+          <div class="podium-rank">${medals[index]}</div>
+          <div class="podium-score">${house.score} pts</div>
+        </div>
+      `;
+      
+      podiumContainer.appendChild(placeDiv);
+    });
+  }
+
+  function fetchScores() {
+    fetch(endpoint)
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`Erreur HTTP: ${res.status}`);
+        }
+        return res.json();
+      })
+      .then(data => {
+        updatePodium(data);
+        
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('fr-FR');
+        document.getElementById("status").textContent = `Dernière actualisation : ${timeStr}`;
+      })
+      .catch(error => {
+        console.error("Erreur:", error);
+        
+        // Scores de démonstration en cas d'erreur
+        const scoresDemo = { 
+          "PIERROCNAU": 150, 
+          "CROQPOINTU": 120, 
+          "SALAMANDARD": 180, 
+          "DJAUNES": 95 
+        };
+        
+        updatePodium(scoresDemo);
+        document.getElementById("status").textContent = "⚠️ Mode démonstration - Connexion au serveur impossible";
+      });
+  }
+
+  // Initialisation au chargement de la page
+  window.addEventListener("load", function() {
+    fetchScores();
+    
+    // Actualisation automatique toutes les 5 secondes
+    setInterval(fetchScores, 5000);
+  });
+</script>
+</body>
+</html>
